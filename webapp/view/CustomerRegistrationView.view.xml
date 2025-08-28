@@ -1,21 +1,48 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<mvc:View xmlns:mvc="sap.ui.core.mvc"
-  xmlns="sap.m"
-  xmlns:layout="sap.ui.layout"
-  xmlns:form="sap.ui.layout.form"
-  xmlns:core="sap.ui.core"
-  xmlns:richtexteditor="sap.ui.richtexteditor"
-  xmlns:viz="sap.viz.ui5"
-  controllerName="preview.app.controller.CustomerRegistrationView"
-  displayBlock="true">
-  <Page title="CustomerRegistrationView" enableScrolling="true">
-    <content>
-      <Title id="title_m7fka3gy" text="Customer Registration"/>
-      <form:SimpleForm id="formContainer">
-        <form:content>
-          <!-- Empty SimpleForm content -->
-        </form:content>
-      </form:SimpleForm>
-    </content>
-  </Page>
+<mvc:View
+	controllerName="converted.customerregistrationview.controller.CustomerRegistrationView"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:layout="sap.ui.layout"
+	xmlns:form="sap.ui.layout.form"
+          xmlns:commons="sap.ui.commons">
+	<Page title="Customer Registration">
+		<content>
+			<form:SimpleForm id="customerRegistrationForm"
+				labelSpanL="3"
+				labelSpanM="3"
+				emptySpanL="9"
+				emptySpanM="9"
+				editable="true">
+				<form:content>
+					<form:FormElement label="First Name">
+						<Input value="{formData>/firstName}" />
+					</form:FormElement>
+					<form:FormElement label="Last Name">
+						<Input value="{formData>/lastName}" />
+					</form:FormElement>
+					<form:FormElement label="Email">
+						<Input value="{formData>/email}" type="Email" />
+					</form:FormElement>
+					<form:FormElement label="Phone Number">
+						<Input value="{formData>/phone}" />
+					</form:FormElement>
+					<form:FormElement label="Company Name">
+						<Input value="{formData>/company}" />
+					</form:FormElement>
+					<form:FormElement label="Job Title">
+						<Input value="{formData>/jobTitle}" />
+					</form:FormElement>
+					<form:FormElement label="Address">
+						<Input value="{formData>/address}" />
+					</form:FormElement>
+					<form:FormElement label="Terms and Conditions">
+						<CheckBox selected="{formData>/terms}" text="I agree to the terms and conditions" />
+					</form:FormElement>
+					<form:FormElement>
+						<Button text="Submit" type="Accept" press="onSubmit" />
+					</form:FormElement>
+				</form:content>
+			</form:SimpleForm>
+		</content>
+	</Page>
 </mvc:View>
