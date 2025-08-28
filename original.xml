@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="CustomerRegistrationView">
+    <Title>Customer Registration</Title>
+    <FormContainer id="formContainer">
+      <FormElement id="firstNameElement">
+        <Label text="First Name" />
+        <InputField id="firstNameField" value="{/firstName}" />
+      </FormElement>
+      <FormElement id="lastNameElement">
+        <Label text="Last Name" />
+        <InputField id="lastNameField" value="{/lastName}" />
+      </FormElement>
+      <FormElement id="emailElement">
+        <Label text="Email" />
+        <InputField id="emailField" value="{/email}" required="true" />
+      </FormElement>
+      <FormElement id="phoneElement">
+        <Label text="Phone Number" />
+        <InputField id="phoneField" value="{/phone}" />
+      </FormElement>
+      <FormElement id="companyElement">
+        <Label text="Company Name" />
+        <InputField id="companyField" value="{/company}" />
+      </FormElement>
+      <FormElement id="jobTitleElement">
+        <Label text="Job Title" />
+        <InputField id="jobTitleField" value="{/jobTitle}" />
+      </FormElement>
+      <FormElement id="addressElement">
+        <Label text="Address" />
+        <InputField id="addressField" value="{/address}" />
+      </FormElement>
+      <FormElement id="termsElement">
+        <Label text="Terms and Conditions" />
+        <CheckBox id="termsCheckBox" checked="{/terms}" />
+      </FormElement>
+      <FormElement id="submitButtonElement">
+        <Button id="submitButton" text="Submit" press="onSubmit" />
+      </FormElement>
+      <MessageArea id="messageArea"/>
+    </FormContainer>
+  </View>
+  <Controller name="CustomerRegistrationViewController">
+    <!-- Methods -->
+    <Method name="onSubmit">
+      <!-- Method implementation to handle submit button press -->
+      <![CDATA[
+        // Check for email validation
+        if (!wdContext.nodeCustomer.currentCustomer().getEmail().matches("^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$")) {
+          wdComponentAPI.getMessageManager().reportSuccess("Invalid Email Address!");
+          return;
+        }
+
+        // Check if terms and conditions are accepted
+        if(!wdContext.nodeCustomer.currentCustomer().getTerms()){
+          wdComponentAPI.getMessageManager().reportSuccess("Please accept terms and conditions!");
+          return;
+        }
+
+        //Further logic to handle data persistence.  This is example only
+        wdComponentAPI.getMessageManager().reportSuccess("Registration Successful!");
+
+      ]]>
+    </Method>
+    <Method name="wdDoInit">
+      <![CDATA[
+        // Initialize context node
+        wdContext.nodeCustomer.createCustomer();
+      ]]>
+    </Method>
+
+  </Controller>
+</WebDynpro>
